@@ -1,0 +1,86 @@
+const languageSwitch = document.getElementById("languageSwitch");
+const translatedText = [...document.querySelectorAll("[data-es]")].map((element) => ({
+  element,
+  english: element.textContent,
+}));
+const translatedPlaceholders = [...document.querySelectorAll("[data-es-placeholder]")].map((element) => ({
+  element,
+  english: element.placeholder,
+}));
+const quoteForm = document.getElementById("quoteForm");
+const submitButton = quoteForm.querySelector('[type="submit"]');
+const formError = document.getElementById("formError");
+const formSuccess = document.getElementById("formSuccess");
+const whatsappLink = document.querySelector("[data-whatsapp]");
+const whatsappEnglish = whatsappLink.href;
+let isSpanish = false;
+
+languageSwitch.addEventListener("click", () => {
+  isSpanish = !isSpanish;
+  document.documentElement.lang = isSpanish ? "es" : "en";
+  languageSwitch.textContent = isSpanish ? "EN" : "ES";
+  languageSwitch.lang = isSpanish ? "en" : "es";
+  languageSwitch.setAttribute("aria-label", isSpanish ? "View in English" : "Ver en español");
+
+  for (const { element, english } of translatedText) {
+    if (element !== submitButton || !submitButton.disabled) {
+      element.textContent = isSpanish ? element.dataset.es : english;
+    }
+  }
+
+  for (const { element, english } of translatedPlaceholders) {
+    element.placeholder = isSpanish ? element.dataset.esPlaceholder : english;
+  }
+
+  whatsappLink.href = isSpanish
+    ? "https://wa.me/34635647716?text=" + encodeURIComponent("Hola, me gustaría pedir un presupuesto.")
+    : whatsappEnglish;
+
+  if (!formError.hidden) {
+    showFormError();
+  }
+});
+
+function showFormError() {
+  formError.textContent = isSpanish
+    ? "No se pudo enviar la solicitud. Vuelve a intentarlo o contacta por teléfono o WhatsApp."
+    : "We couldn’t send your request. Try again or get in touch by phone or WhatsApp.";
+  formError.hidden = false;
+}
+
+quoteForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (submitButton.disabled) return;
+
+  const fields = new FormData(quoteForm);
+  const payload = Object.fromEntries(fields);
+  delete payload["services[]"];
+  payload.services = fields.getAll("services[]");
+
+  formError.hidden = true;
+  submitButton.disabled = true;
+  submitButton.textContent = isSpanish ? "Enviando…" : "Sending…";
+
+  try {
+    const response = await fetch(quoteForm.action, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      showFormError();
+      return;
+    }
+
+    quoteForm.hidden = true;
+    formSuccess.hidden = false;
+    formSuccess.focus();
+  } catch {
+    showFormError();
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = isSpanish ? submitButton.dataset.es : "Send quote request";
+  }
+});
