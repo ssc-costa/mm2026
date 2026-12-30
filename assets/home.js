@@ -76,3 +76,19 @@ quoteForm.addEventListener("submit", async event => {
     submitButton.textContent = isSpanish ? submitButton.dataset.es : "Send quote request";
   }
 });
+
+// Resolve the public controller name without embedding personal identifiers in source.
+fetch("/api/legal?format=identity", {headers: {"Accept":"application/json"}})
+  .then(response => response.ok ? response.json() : null)
+  .then(identity => {
+    if (typeof identity?.operatorName === "string")
+      document.getElementById("privacyController").textContent = identity.operatorName + " (Mr Move)";
+  }).catch(() => {});
+
+document.addEventListener("mrmove-language-change", () => {
+  for (const link of document.querySelectorAll("[data-legal-link]")) {
+    link.href = link.dataset.legalLink === "privacy"
+      ? (isSpanish ? "/politica-de-privacidad" : "/privacy-policy")
+      : (isSpanish ? "/aviso-legal" : "/legal-notice");
+  }
+});

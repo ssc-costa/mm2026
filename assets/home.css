@@ -204,3 +204,8 @@ html { scroll-padding-top: 85px; }
   .home .nav-links {display:none;}
   .home .mobile-menu {display:block;}
 }
+
+.privacy-summary {font-size:.77rem;line-height:1.55;color:#454f52;overflow-wrap:anywhere;padding:.6rem 0 0;border-top:1px solid #dfe3e4;}
+.privacy-summary a {color:#8f1824;font-weight:700;text-decoration:underline;text-underline-offset:.13em;}
+.legal-footer-links {margin-top:.65rem;gap:.45rem 1rem;}
+.home .legal-footer-links a {text-decoration:underline;text-underline-offset:.15em;}
