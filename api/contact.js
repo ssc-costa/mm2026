@@ -1,6 +1,7 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Initialise only after a valid submission; previews without credentials fail safely.
+const makeResend = () => new Resend(process.env.RESEND_API_KEY);
 
 const escapeHtml = (value = "") =>
   String(value)
@@ -30,7 +31,8 @@ export default async function handler(req, res) {
       storage,
       services,
       message,
-      _gotcha
+      _gotcha,
+      consent
     } = req.body || {};
 
     // Honeypot spam trap
@@ -38,13 +40,18 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    if (!name || !email) {
+    const validText = (value, max) => typeof value === "string" && value.trim().length > 0 && value.length <= max;
+    const validEmail = validText(email, 254) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const validPhone = validText(phone, 60) && /\d/.test(phone);
+    if (!validText(name, 120) || (!validEmail && !validPhone) || (email && !validEmail) || !validText(message, 3000) || consent !== "on") {
       return res.status(400).json({
         ok: false,
-        error: "Name and email are required."
+        error: "Name, phone or valid email, message and consent are required."
       });
     }
 
+    if (!process.env.RESEND_API_KEY) return res.status(503).json({ ok: false, error: "Contact service unavailable." });
+    const resend = makeResend();
     const serviceList = Array.isArray(services)
       ? services.join(", ")
       : services || "Not specified";
@@ -53,7 +60,7 @@ export default async function handler(req, res) {
       <h2>New Mr Move quote request</h2>
 
       <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-      <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+      <p><strong>Email:</strong> ${escapeHtml(email || "Not provided")}</p>
       <p><strong>Phone / WhatsApp:</strong> ${escapeHtml(phone || "Not provided")}</p>
       <p><strong>Preferred move date:</strong> ${escapeHtml(move_date || "Not provided")}</p>
 
@@ -75,7 +82,7 @@ export default async function handler(req, res) {
 New Mr Move quote request
 
 Name: ${name}
-Email: ${email}
+Email: ${email || "Not provided"}
 Phone / WhatsApp: ${phone || "Not provided"}
 Preferred move date: ${move_date || "Not provided"}
 
@@ -92,8 +99,8 @@ ${message || "No message provided"}
     const { data, error } = await resend.emails.send({
       from: "Mr Move Website <quotes@mail.mrmove.es>",
       to: ["info@mrmove.es"],
-      replyTo: email,
-      subject: `New Mr Move quote request from ${name}`,
+      ...(validEmail ? { replyTo: email } : {}),
+      subject: `New Mr Move quote request from ${name.replace(/[\r\n]/g, " ")}`,
       html,
       text
     });
