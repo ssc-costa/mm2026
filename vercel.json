@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {"source": "/privacy-policy", "destination": "/api/legal?page=privacy&lang=en"},
+    {"source": "/privacy-policy/", "destination": "/api/legal?page=privacy&lang=en"},
+    {"source": "/politica-de-privacidad", "destination": "/api/legal?page=privacy&lang=es"},
+    {"source": "/politica-de-privacidad/", "destination": "/api/legal?page=privacy&lang=es"},
+    {"source": "/legal-notice", "destination": "/api/legal?page=notice&lang=en"},
+    {"source": "/legal-notice/", "destination": "/api/legal?page=notice&lang=en"},
+    {"source": "/aviso-legal", "destination": "/api/legal?page=notice&lang=es"},
+    {"source": "/aviso-legal/", "destination": "/api/legal?page=notice&lang=es"}
+  ]
+}
