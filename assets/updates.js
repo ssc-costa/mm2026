@@ -6,8 +6,8 @@ if (target) {
   let livePosts = [];
   let pageUrl = "";
   const translations = () => document.documentElement.lang === "es"
-    ? { title:"Novedades de Mr Move",intro:"Publicaciones de nuestra página de Facebook.",link:"Ver en Facebook ↗",all:"Todas las novedades →",photo:"Foto de la publicación" }
-    : { title:"Latest updates from Mr Move",intro:"Posts from our Facebook business page.",link:"View on Facebook ↗",all:"All updates →",photo:"Post photo" };
+    ? { title:"Últimas novedades en Facebook",intro:"Publicaciones y fotos de nuestro trabajo.",link:"Ver en Facebook ↗",all:"Todas las novedades →",photo:"Foto de la publicación" }
+    : { title:"Latest from Facebook",intro:"Updates and photos from our work.",link:"View on Facebook ↗",all:"All updates →",photo:"Post photo" };
   function renderPosts() {
     const labels = translations();
     if (!livePosts.length) return;

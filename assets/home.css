@@ -209,3 +209,24 @@ html { scroll-padding-top: 85px; }
 .privacy-summary a {color:#8f1824;font-weight:700;text-decoration:underline;text-underline-offset:.13em;}
 .legal-footer-links {margin-top:.65rem;gap:.45rem 1rem;}
 .home .legal-footer-links a {text-decoration:underline;text-underline-offset:.15em;}
+
+/* Keep recent work close to the quote form without making mobile visitors
+   scroll past three full-height posts before reaching the service links. */
+.home .updates-section {padding-block:clamp(2rem,4vw,3.3rem);}
+.updates-swipe-hint {display:none;}
+@media(max-width:700px) {
+  .home .updates-section .updates-grid {
+    grid-template-columns:none;
+    grid-auto-flow:column;
+    grid-auto-columns:min(86%, 340px);
+    gap:.75rem;
+    overflow-x:auto;
+    overscroll-behavior-inline:contain;
+    scroll-snap-type:x proximity;
+    padding:0 0 .7rem;
+    scrollbar-width:thin;
+  }
+  .home .updates-section .updates-grid > * {scroll-snap-align:start;min-width:0;}
+  .home .updates-section .updates-grid:focus-visible {outline:2px solid var(--red);outline-offset:3px;}
+  .updates-swipe-hint {display:block;margin:0 0 .55rem;font-size:.8rem;color:var(--muted);}
+}

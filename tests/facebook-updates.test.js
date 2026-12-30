@@ -32,3 +32,15 @@ test("configured fetch is server-only and only reads published page posts",async
  globalThis.fetch=async()=>({ok:false});
  const failure=response();await handler({method:"GET"},failure);assert.equal(failure.statusCode,502);assert.deepEqual(failure.body.posts,[]);
 });
+
+test("homepage prioritises the quote form, then Facebook updates, before services", async () => {
+ const {readFile}=await import("node:fs/promises");
+ const html=await readFile(new URL("../index.html",import.meta.url),"utf8");
+ const quote=html.indexOf('id="quote"');
+ const updates=html.indexOf('id="updates"');
+ const services=html.indexOf('id="services"');
+ assert.ok(quote>=0 && updates>quote && services>updates);
+ assert.match(html,/data-posts tabindex="0" role="region" aria-labelledby="updates-title"/);
+ const css=await readFile(new URL("../assets/home.css",import.meta.url),"utf8");
+ assert.match(css,/\.home \.updates-section \.updates-grid\s*\{[^}]*overflow-x:auto/);
+});
