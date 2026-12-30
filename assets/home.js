@@ -26,28 +26,38 @@ let turnstileReady = false;
 const challengeContainer = document.getElementById("quoteTurnstile");
 async function setupTurnstile() {
   try {
-    const response = await fetch("/api/turnstile-config");
-    if (!response.ok) throw new Error("Unconfigured");
+    delete challengeContainer.dataset.unavailable;
+    const response = await fetch("/api/turnstile-config", {cache:"no-store"});
+    if (!response.ok) throw new Error("Configuration HTTP " + response.status);
     const {sitekey} = await response.json();
-    if (!sitekey) throw new Error("Unconfigured");
+    if (!sitekey) throw new Error("Missing public site key");
     await new Promise((resolve,reject) => {
       const script = document.createElement("script");
-      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      const finish = error => {
+        clearTimeout(timer);
+        delete window.mrMoveTurnstileLoaded;
+        if(error) {script.remove();reject(error);} else resolve();
+      };
+      const timer=setTimeout(()=>finish(new Error("Cloudflare script timed out")),20000);
+      window.mrMoveTurnstileLoaded=()=>finish();
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=mrMoveTurnstileLoaded";
       script.async = true;
-      const timer=setTimeout(()=>reject(new Error("Timed out")),10000);
-      script.onload=()=>{clearTimeout(timer);resolve();};
-      script.onerror=()=>{clearTimeout(timer);reject(new Error("Unavailable"));};
+      script.onerror=()=>finish(new Error("Cloudflare script could not load"));
       document.head.append(script);
     });
-    window.turnstile.ready(() => {
-      turnstileWidget=window.turnstile.render(challengeContainer,{
-        sitekey, action:"quote", size:"flexible", appearance:"interaction-only",
-        callback:()=>{turnstileReady=true;if(errorCode==="challenge")formError.hidden=true;},
-        "expired-callback":()=>{turnstileReady=false;},
-        "error-callback":()=>{turnstileReady=false;}
-      });
+    turnstileWidget=window.turnstile.render("#quoteTurnstile",{
+      sitekey, action:"quote", size:"flexible", appearance:"interaction-only",
+      callback:()=>{turnstileReady=true;delete challengeContainer.dataset.unavailable;if(errorCode==="challenge"||errorCode==="challenge_unavailable")formError.hidden=true;},
+      "expired-callback":()=>{turnstileReady=false;},
+      "error-callback":code=>{
+        turnstileReady=false;
+        console.warn("Mr Move security check error:",String(code));
+      }
     });
-  } catch { challengeContainer.dataset.unavailable="true"; }
+  } catch(error) {
+    challengeContainer.dataset.unavailable="true";
+    console.warn("Mr Move security check unavailable:",error.message);
+  }
 }
 setupTurnstile();
 function showError(code = "send") {
