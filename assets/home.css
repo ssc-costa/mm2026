@@ -28,7 +28,7 @@ html { scroll-padding-top: 85px; }
 .hero-band::before {content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--red);}
 .quote-hero {display:grid;grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(2rem,4vw,4rem);padding-block:3rem;}
 .hero-intro {min-width:0;}
-.home h1 {margin:0;font-size:clamp(3.2rem,5.7vw,5.15rem);font-weight:850;max-width:12ch;line-height:1.02;letter-spacing:-.067em;}
+.home h1 {margin:0;font-size:clamp(3.2rem,5.7vw,5.15rem);font-weight:850;max-width:12ch;line-height:1.02;letter-spacing:-.045em;word-spacing:.025em;}
 .intro-text {max-width:45ch;margin:1.1rem 0 1.35rem;font-size:clamp(1.02rem,1.6vw,1.22rem);color:#e0e5e6;line-height:1.65;}
 .contact-actions {display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;}
 .home .btn {border-radius:5px;min-height:50px;font-weight:800;font-size:.95rem;transition:background .16s ease, transform .16s ease;}

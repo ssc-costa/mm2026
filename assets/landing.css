@@ -9,7 +9,7 @@
   --green: #edf6ef;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 85px; }
 body {
   margin: 0;
   color: var(--text);
@@ -41,7 +41,7 @@ img { display: block; max-width: 100%; }
 .nav-quote:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 .mobile-panel { display: none; padding: 0 0 1rem; }
-.mobile-panel.open { display: grid; gap: .55rem; }
+.mobile-panel.open { display: grid; gap: .55rem; max-height: calc(100dvh - 155px); overflow-y: auto; overscroll-behavior: contain; }
 .mobile-panel a { padding: .7rem 0; text-decoration: none; font-weight: 750; border-bottom: 1px solid var(--line); }
 .hero { padding: clamp(2.5rem, 5vw, 4.5rem) 0 4rem; }
 .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(2.5rem, 7vw, 6rem); }
