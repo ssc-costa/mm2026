@@ -6,9 +6,18 @@ const submitButton = quoteForm.querySelector('[type="submit"]');
 const formError = document.getElementById("formError");
 const formSuccess = document.getElementById("formSuccess");
 const contactLinks = [...document.querySelectorAll("[data-whatsapp]")].map(element => ({element, english:element.href}));
-const startingArea = new URLSearchParams(location.search).get("from");
-if (["La Marina","Guardamar del Segura","Ciudad Quesada","Santa Pola"].includes(startingArea)) {
-  quoteForm.elements.pickup.value = startingArea;
+const quoteParams = new URLSearchParams(location.search);
+const startingArea = quoteParams.get("from");
+const knownAreas = ["La Marina","San Fulgencio","Guardamar del Segura","Ciudad Quesada","Santa Pola","Torrevieja","Rojales","Gran Alacant","Orihuela Costa","Catral","Alicante","Elche","Pinoso","Benidorm","Calpe","Dénia","Jávea"];
+if (knownAreas.includes(startingArea)) quoteForm.elements.pickup.value = startingArea;
+const startingService = quoteParams.get("service");
+const servicePreset = startingService === "local" ? "Local removal" : startingService === "crane" ? "Crane service" : null;
+if (servicePreset) {
+  const match = [...quoteForm.querySelectorAll('input[name="services[]"]')].find(input => input.value === servicePreset);
+  if (match) {
+    match.checked = true;
+    quoteForm.querySelector(".extra-fields").open = true;
+  }
 }
 let isSpanish = false;
 let errorCode = "";
