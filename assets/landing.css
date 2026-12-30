@@ -123,3 +123,16 @@ body:not(.home) .section-alt { background:#e8ebe8; }
   body:not(.home) .hero { padding-top:1.75rem; }
   body:not(.home) .section { padding:3rem 0; }
 }
+
+.area-guide-links {margin-block:1.25rem; }
+.area-guide-links a {text-decoration:none;}
+.area-guide-links a:hover {border-color:var(--red);}
+body:not(.home) .nav-quote { white-space:nowrap; }
+@media(max-width:500px) { body:not(.home) .nav-inner {gap:.5rem;} body:not(.home) .nav-quote {font-size:.84rem;} }
+
+.local-photo {margin:0;}
+.local-photo img {width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;}
+.local-photo figcaption {color:var(--muted);font-size:.84rem;margin-top:.4rem;}
+.local-links {display:flex;flex-wrap:wrap;gap:.55rem 1rem;margin-top:1rem;}
+.local-links a {background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:.65rem .85rem;font-weight:700;color:var(--text);text-decoration:none;}
+.local-links a:hover {color:var(--red);border-color:var(--red);}

@@ -6,12 +6,17 @@ const submitButton = quoteForm.querySelector('[type="submit"]');
 const formError = document.getElementById("formError");
 const formSuccess = document.getElementById("formSuccess");
 const contactLinks = [...document.querySelectorAll("[data-whatsapp]")].map(element => ({element, english:element.href}));
+const startingArea = new URLSearchParams(location.search).get("from");
+if (["La Marina","Guardamar del Segura","Ciudad Quesada","Santa Pola"].includes(startingArea)) {
+  quoteForm.elements.pickup.value = startingArea;
+}
 let isSpanish = false;
 let errorCode = "";
 function showError(code = "send") {
   errorCode = code;
   formError.textContent = code === "contact"
     ? (isSpanish ? "Indica un teléfono o correo electrónico." : "Please provide a phone number or email address.")
+    : code === "phone" ? (isSpanish ? "Indica un teléfono válido." : "Please enter a valid phone number.")
     : (isSpanish ? "No se pudo enviar la solicitud. Inténtalo de nuevo o contacta por teléfono o WhatsApp." : "We couldn’t send your request. Try again or contact us by phone or WhatsApp.");
   formError.hidden = false;
 }
@@ -38,6 +43,11 @@ quoteForm.addEventListener("submit", async event => {
   payload.services = fields.getAll("services[]");
   if (!payload.phone.trim() && !payload.email.trim()) {
     showError("contact");
+    quoteForm.elements.phone.focus();
+    return;
+  }
+  if (payload.phone.trim() && (!/^[+\d\s().-]+$/.test(payload.phone.trim()) || payload.phone.replace(/\D/g,"").length < 6 || payload.phone.replace(/\D/g,"").length > 18)) {
+    showError("phone");
     quoteForm.elements.phone.focus();
     return;
   }

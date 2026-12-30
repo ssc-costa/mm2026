@@ -34,42 +34,43 @@
     <!-- LOCAL BUSINESS SCHEMA -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "MovingCompany",
-      "name": "Mr Move",
-      "url": "https://mrmove.es",
-      "logo": "https://mrmove.es/assets/mr-move-logo.png",
-      "image": "https://mrmove.es/assets/2-van-1024x384.jpg",
-      "description": "Removal company on the Costa Blanca, Spain. Specialising in local removals, Spain–UK relocations, secure storage, packing and crane-assisted access.",
-      "telephone": "+34635647716",
-      "email": "info@mrmove.es",
-      "address": {
-        "@type": "PostalAddress",
-        "addressRegion": "Alicante",
-        "addressCountry": "ES"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "37.9792",
-        "longitude": "-0.6863"
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-          "opens": "08:00",
-          "closes": "18:00"
-        }
-      ],
-      "areaServed": [
-        "Torrevieja","Alicante","Benidorm","Orihuela Costa","Guardamar del Segura","Santa Pola","Elche","Calpe","Costa Blanca"
-      ],
-      "priceRange": "€€",
-      "hasMap": "https://maps.google.com/?q=Costa+Blanca+Spain",
-      "sameAs": [
-        "https://wa.me/34635647716"
-      ]
-    }
+  "@context": "https://schema.org",
+  "@type": "MovingCompany",
+  "name": "Mr Move",
+  "url": "https://mrmove.es",
+  "logo": "https://mrmove.es/assets/mr-move-logo.png",
+  "image": "https://mrmove.es/assets/2-van-1024x384.jpg",
+  "description": "Removal company on the Costa Blanca, Spain. Specialising in local removals, Spain–UK relocations, secure storage, packing and crane-assisted access.",
+  "telephone": "+34635647716",
+  "email": "info@mrmove.es",
+  "address": {
+    "@type": "PostalAddress",
+    "addressRegion": "Alicante",
+    "addressCountry": "ES"
+  },
+  "areaServed": [
+    "Torrevieja",
+    "Alicante",
+    "Benidorm",
+    "Orihuela Costa",
+    "Guardamar del Segura",
+    "Santa Pola",
+    "Elche",
+    "Calpe",
+    "Costa Blanca",
+    "La Marina",
+    "San Fulgencio",
+    "Rojales",
+    "Ciudad Quesada",
+    "Gran Alacant",
+    "Catral",
+    "Pinoso"
+  ],
+  "sameAs": [
+    "https://wa.me/34635647716",
+    "https://www.google.com/maps/search/?api=1&query=Mr+Move+Costa+Blanca&query_place_id=ChIJjS-0LDKtYw0RoA-CArdoIns"
+  ]
+}
     </script>
 </head>
 <body class="home">
@@ -91,7 +92,7 @@
     <section class="hero-band" aria-labelledby="hero-title">
       <div class="container quote-hero">
         <div class="hero-intro">
-          <h1 id="hero-title" data-es="Tu mudanza, en buenas manos.">Your move. In good hands.</h1>
+          <h1 id="hero-title"><span data-es="Tu mudanza,">Your move.</span> <span data-es="en buenas manos.">In good hands.</span></h1>
           <p class="intro-text" data-es="Mudanzas, transporte y almacenaje en la Costa Blanca. Desde un mueble hasta un traslado internacional.">Removals, transport and storage on the Costa Blanca. From a single piece of furniture to an international move.</p>
           <div class="contact-actions">
             <a class="btn btn-wa" href="https://wa.me/34635647716?text=Hi%20Mr%20Move%2C%20I%27d%20like%20a%20quote." data-whatsapp><img src="/assets/whatsapp.svg" width="21" height="21" alt=""><span data-es="WhatsApp">WhatsApp us</span></a><a class="btn btn-call" href="tel:+34635647716"><span data-es="Llámanos">Call us</span> <strong>635 64 77 16</strong></a>
@@ -104,7 +105,7 @@
           <div id="formSuccess" class="form-feedback" role="status" tabindex="-1" hidden><strong data-es="Solicitud recibida">Request received</strong><p data-es="Nos pondremos en contacto contigo.">We'll be in touch using your contact details.</p></div>
           <form id="quoteForm" action="/api/contact" method="post" aria-labelledby="quote-title">
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
-            <div class="form-fields">
+            <div class="form-fields contact-fields">
               <label><span data-es="Nombre">Name</span><input name="name" autocomplete="name" maxlength="120" required></label>
               <label><span data-es="Teléfono / WhatsApp">Phone / WhatsApp</span><input name="phone" type="tel" autocomplete="tel" maxlength="60"></label>
               <label class="full-field"><span data-es="Correo electrónico">Email</span><input name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="contactHint"></label>
@@ -126,7 +127,7 @@
     </section>
     <section class="trust-strip" aria-label="About Mr Move"><div class="container trust-inner"><div><strong data-es="Costa Blanca">Costa Blanca</strong><span data-es="Conocimiento local">Local knowledge</span></div><div><strong data-es="España ↔ Reino Unido">Spain ↔ UK</strong><span data-es="Mudanzas puerta a puerta">Door-to-door moves</span></div><div><strong data-es="Almacenaje flexible">Flexible storage</strong><span data-es="Recogida y entrega">Collection and delivery</span></div><div><strong data-es="Accesos difíciles">Difficult access</strong><span data-es="Elevación con grúa">Specialist crane lifting</span></div></div></section>
     <section class="services section-home" id="services" aria-labelledby="services-title"><div class="container"><div class="section-heading"><div><h2 id="services-title" data-es="¿En qué podemos ayudarte?">How can we help?</h2><p data-es="El servicio adecuado para cada tipo de mudanza.">The right service for your move, whatever the size.</p></div><a href="/moving-guide/" class="text-link" data-es="Guía de mudanzas">Moving guide</a></div><div class="service-grid"><a class="service-tile" href="/torrevieja-removals/"><img src="/assets/IMG-20260303-WA0028.jpg" alt="Mr Move team loading a vehicle" loading="lazy" width="640" height="380"><div class="tile-body"><h3 data-es="Mudanzas locales">Local removals</h3><p data-es="Desde unos muebles hasta una mudanza completa.">From a few items to a full home or apartment move.</p><span class="tile-link"><span data-es="Ver servicio">Explore service</span> <b aria-hidden="true">→</b></span></div></a><a class="service-tile" href="/costa-blanca-to-uk-removals/"><img src="/assets/IMG-20250720-WA0052.jpg" alt="Mr Move van at a UK property" loading="lazy" width="640" height="380"><div class="tile-body"><h3 data-es="Mudanzas España ↔ Reino Unido">Spain ↔ UK removals</h3><p data-es="Traslados puerta a puerta y cargas parciales.">Door-to-door and part-load moves in both directions.</p><span class="tile-link"><span data-es="Ver servicio">Explore service</span> <b aria-hidden="true">→</b></span></div></a><a class="service-tile" href="/secure-storage-costa-blanca/"><img src="/assets/IMG-20250720-WA0029.jpg" alt="Mr Move vehicle inside a storage warehouse" loading="lazy" width="640" height="380"><div class="tile-body"><h3 data-es="Almacenaje seguro">Secure storage</h3><p data-es="Almacenaje flexible con recogida y entrega.">Flexible short- and long-term storage, with collection and delivery.</p><span class="tile-link"><span data-es="Ver servicio">Explore service</span> <b aria-hidden="true">→</b></span></div></a><a class="service-tile" href="/moving-guide/#process"><img src="/assets/IMG-20260303-WA0026.jpg" alt="Packed cardboard boxes ready to move" loading="lazy" width="640" height="380"><div class="tile-body"><h3 data-es="Embalaje y cargas parciales">Packing &amp; part loads</h3><p data-es="Embalaje, objetos frágiles y cargas pequeñas.">Help with packing, fragile belongings and smaller loads.</p><span class="tile-link"><span data-es="Ver servicio">Explore service</span> <b aria-hidden="true">→</b></span></div></a><a class="service-tile" href="/moving-guide/#process"><img src="/assets/IMG-20260302-WA0015.jpg" alt="Crane lifting equipment on a Mr Move job" loading="lazy" width="640" height="380"><div class="tile-body"><h3 data-es="Grúa y elevación especial">Crane &amp; specialist lifting</h3><p data-es="Para balcones, jacuzzis, muebles grandes y accesos difíciles.">For balconies, hot tubs, bulky furniture and difficult access.</p><span class="tile-link"><span data-es="Ver servicio">Explore service</span> <b aria-hidden="true">→</b></span></div></a><a class="service-tile" href="/house-clearance-property-reset/"><img src="/assets/IMG-20250720-WA0018.jpg" alt="Mr Move loading area" loading="lazy" width="640" height="380"><div class="tile-body"><h3 data-es="Vaciado de viviendas">House clearance</h3><p data-es="Retirada de muebles y preparación de viviendas.">Clear unwanted furniture and prepare properties for their next chapter.</p><span class="tile-link"><span data-es="Ver servicio">Explore service</span> <b aria-hidden="true">→</b></span></div></a></div></div></section>
-    <section class="areas section-home" aria-labelledby="area-title"><div class="container areas-inner"><div><h2 id="area-title" data-es="Tu empresa de mudanzas local">Your local moving team</h2><p data-es="Cubrimos la costa y el interior de Alicante, incluidas las urbanizaciones y las localidades de los alrededores.">We cover the Costa Blanca coast and inland Alicante, including urbanisations and surrounding towns.</p><a href="/moving-guide/#areas" class="text-link" data-es="Ver nuestra zona">See our service area</a></div><div class="area-list" aria-label="Service areas"><span>Torrevieja</span><span>La Marina</span><span>Guardamar</span><span>Ciudad Quesada</span><span>Rojales</span><span>Santa Pola</span><span>Gran Alacant</span><span>Orihuela Costa</span><span>Catral</span><span>Alicante</span><span>Elche</span><span>Pinoso</span></div></div></section>
+    <section class="areas section-home" aria-labelledby="area-title"><div class="container areas-inner"><div><h2 id="area-title" data-es="Tu empresa de mudanzas local">Your local moving team</h2><p data-es="Cubrimos la costa y el interior de Alicante, incluidas las urbanizaciones y las localidades de los alrededores.">We cover the Costa Blanca coast and inland Alicante, including urbanisations and surrounding towns.</p><a href="/moving-guide/#areas" class="text-link" data-es="Ver nuestra zona">See our service area</a></div><div class="area-list" aria-label="Service areas"><a href="/torrevieja-removals/">Torrevieja</a><a href="/la-marina-san-fulgencio-removals/">La Marina</a><a href="/guardamar-removals/">Guardamar</a><a href="/rojales-quesada-removals/">Ciudad Quesada</a><a href="/rojales-quesada-removals/">Rojales</a><a href="/santa-pola-gran-alacant-removals/">Santa Pola</a><a href="/santa-pola-gran-alacant-removals/">Gran Alacant</a><span>Orihuela Costa</span><span>Catral</span><span>Alicante</span><span>Elche</span><span>Pinoso</span></div></div></section>
     <section class="section-home updates-section" id="updates" aria-labelledby="updates-title" data-updates-home><div class="container">
       <div class="section-heading"><div><h2 id="updates-title" data-es="Nuestro trabajo">Out on the job</h2><p id="updates-intro" data-es="Fotos reales del equipo de Mr Move.">Real photographs from Mr Move jobs.</p></div><a class="text-link" href="/updates/" data-updates-link hidden data-es="Todas las novedades">All updates →</a></div>
       <div class="updates-grid" data-posts>
@@ -135,10 +136,10 @@
         <figure class="work-photo"><img loading="lazy" src="/assets/IMG-20260302-WA0010.jpg" alt="Inside the storage facility" width="640" height="400"><figcaption data-es="Almacenaje y manipulación">Storage and handling</figcaption></figure>
       </div>
     </div></section>
-    <section class="reviews-band"><div class="container reviews-inner"><div><h2 data-es="Lee las opiniones de nuestros clientes">See what our customers say</h2><p data-es="Consulta las opiniones directamente en Google.">Read customer reviews directly on Google.</p></div><a class="btn btn-secondary" href="https://www.google.com/search?q=Mr+Move+Costa+Blanca+reviews" target="_blank" rel="noopener" data-es="Ver reseñas en Google">Read Google reviews ↗</a></div></section>
+    <section class="reviews-band" id="reviews"><div class="container reviews-inner"><div><h2 data-es="Lee las opiniones de nuestros clientes">See what our customers say</h2><p data-es="Consulta las opiniones directamente en Google.">Read customer reviews on our Google Maps profile.</p></div><div class="review-actions"><button class="btn btn-secondary" type="button" id="showGoogleReviews" hidden data-es="Ver reseñas aquí">Show reviews here</button><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Mr+Move+Costa+Blanca&amp;query_place_id=ChIJjS-0LDKtYw0RoA-CArdoIns" target="_blank" rel="noopener" data-es="Ver reseñas en Google">Read Google reviews ↗</a></div></div><div class="container review-panel" id="googleReviewPanel" hidden><div id="googleReviewWidget"></div><p id="googleReviewStatus" role="status" hidden></p></div></section>
     <section class="bottom-cta"><div class="container bottom-inner"><div><h2 data-es="¿Listo para empezar?">Let's get you moving.</h2><p data-es="Envía los detalles por WhatsApp o utiliza nuestro formulario.">Send us the details on WhatsApp or use our quote form.</p></div><div class="contact-actions"><a class="btn btn-wa" href="https://wa.me/34635647716?text=Hi%20Mr%20Move%2C%20I%27d%20like%20a%20quote." data-whatsapp><img src="/assets/whatsapp.svg" width="21" height="21" alt=""><span data-es="WhatsApp">WhatsApp us</span></a><a href="/#quote" class="btn btn-primary" data-es="Pedir presupuesto">Request a quote</a></div></div></section>
   </main>
   <footer><div class="container footer-grid"><div><a class="brand" href="/"><img src="/assets/mr-move-logo.png" width="350" height="151" alt="Mr Move"></a><p data-es="Mudanzas, transporte y almacenaje · Costa Blanca">Removals, transport and storage · Costa Blanca</p></div><div><h3 data-es="Servicios">Services</h3><a href="/torrevieja-removals/" class="" data-es="Mudanzas locales">Local moves</a><a href="/costa-blanca-to-uk-removals/" class="" data-es="Reino Unido">UK moves</a><a href="/secure-storage-costa-blanca/" class="" data-es="Almacenaje">Storage</a><a href="/house-clearance-property-reset/" class="" data-es="Vaciados">Clearance</a><a href="/moving-guide/" class="" data-es="Guía de mudanzas">Moving guide</a></div><div><h3 data-es="Contacto">Contact</h3><a href="tel:+34635647716">+34 635 64 77 16</a><a href="mailto:info@mrmove.es">info@mrmove.es</a><a class="btn btn-wa" href="https://wa.me/34635647716?text=Hi%20Mr%20Move%2C%20I%27d%20like%20a%20quote." data-whatsapp><img src="/assets/whatsapp.svg" width="21" height="21" alt=""><span data-es="WhatsApp">WhatsApp us</span></a></div></div><div class="container copyright">© <span data-year></span> Mr Move Costa Blanca</div></footer>
   <div class="sticky-contact home-sticky"><a class="btn btn-secondary" href="tel:+34635647716" data-es="Llamar">Call</a><a class="btn btn-wa" href="https://wa.me/34635647716?text=Hi%20Mr%20Move%2C%20I%27d%20like%20a%20quote." data-whatsapp><img src="/assets/whatsapp.svg" width="21" height="21" alt=""><span data-es="WhatsApp">WhatsApp</span></a><a class="btn btn-primary" href="#quote" data-es="Presupuesto">Get a quote</a></div>
-  <script src="/assets/landing.js" defer></script><script src="/assets/home.js" defer></script><script src="/assets/updates.js" defer></script>
+  <script src="/assets/landing.js" defer></script><script src="/assets/home.js" defer></script><script src="/assets/updates.js" defer></script><script src="/assets/google-reviews.js" defer></script>
 </body></html>
