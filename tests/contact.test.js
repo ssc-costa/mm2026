@@ -37,3 +37,43 @@ test("Turnstile rejects missing, failed and wrong-action tokens; no email is sen
  assert.equal((await verifyTurnstile("token","secret",async()=>({ok:true,json:async()=>({success:true,action:"quote"})}))).success,true);
  assert.equal((await verifyTurnstile("token","")).unavailable,true);
 });
+
+test("configuration endpoint exposes only the public key and fails closed when either key is missing", async()=>{
+ const {default:config}=await import("../api/turnstile-config.js");
+ const names=["TURNSTILE_SITE_KEY","TURNSTILE_SECRET_KEY"];
+ const previous=Object.fromEntries(names.map(name=>[name,process.env[name]]));
+ try {
+  for(const name of names)delete process.env[name];
+  let response=res();config({method:"GET"},response);assert.equal(response.code,503);
+  process.env.TURNSTILE_SITE_KEY="mock-public";
+  response=res();config({method:"GET"},response);assert.equal(response.code,503);
+  process.env.TURNSTILE_SECRET_KEY="mock-private";
+  response=res();config({method:"GET"},response);assert.equal(response.code,200);
+  assert.deepEqual(response.body,{sitekey:"mock-public"});
+  assert.equal(response.headers["Cache-Control"],"no-store");
+  response=res();config({method:"POST"},response);assert.equal(response.code,405);
+ } finally {
+  for(const name of names){if(previous[name]===undefined)delete process.env[name];else process.env[name]=previous[name];}
+ }
+});
+
+test("expired, duplicate, missing, rejected and unavailable challenges cannot trigger email delivery",async()=>{
+ let sends=0;
+ const send=async()=>{sends++;return {data:{id:"mock"}};};
+ const expired=()=>({ok:true,json:async()=>({success:false,"error-codes":["timeout-or-duplicate"]})});
+ const invalid=()=>({ok:true,json:async()=>({success:false,"error-codes":["invalid-input-response"]})});
+ for(const [token,request,expected] of [
+  ["",async()=>{throw new Error("Missing token should not call Cloudflare");},400],
+  ["expired",expired,400],
+  ["invalid",invalid,400],
+  ["wrong-action",async()=>({ok:true,json:async()=>({success:true,action:"not-quote"})}),400],
+  ["unavailable",async()=>({ok:false}),503],
+  ["timeout",async()=>{throw new Error("Network timeout");},503],
+ ]) {
+  const response=res();
+  const handler=createHandler(send,value=>verifyTurnstile(value,"mock-secret",request));
+  await handler({method:"POST",body:{...q,"cf-turnstile-response":token}},response);
+  assert.equal(response.code,expected,token);
+ }
+ assert.equal(sends,0);
+});
