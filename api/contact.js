@@ -30,7 +30,20 @@ const sendWithResend=async email=>{
   const {Resend}=await import("resend");
   return new Resend(process.env.RESEND_API_KEY).emails.send(email);
 };
-export function createHandler(send=sendWithResend) {
+export async function verifyTurnstile(token, secret=process.env.TURNSTILE_SECRET_KEY, request=fetch) {
+  if(!secret)return {unavailable:true};
+  if(typeof token!=="string"||!token.trim()||token.length>2048)return {success:false};
+  try {
+    const response=await request("https://challenges.cloudflare.com/turnstile/v0/siteverify",{
+      method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},
+      body:new URLSearchParams({secret,response:token}),signal:AbortSignal.timeout(6000)
+    });
+    if(!response.ok)return {unavailable:true};
+    const result=await response.json();
+    return {success:result.success===true&&result.action==="quote"};
+  } catch {return {unavailable:true};}
+}
+export function createHandler(send=sendWithResend, verify=verifyTurnstile) {
   return async function handler(req,res) {
     res.setHeader("Cache-Control","no-store");
     if(req.method!=="POST") {res.setHeader("Allow","POST");return res.status(405).json({ok:false,error:"Method not allowed."});}
@@ -39,6 +52,9 @@ export function createHandler(send=sendWithResend) {
       const result=validateQuote(req.body);
       if(result.spam)return res.status(200).json({ok:true});
       if(result.error)return res.status(400).json({ok:false,error:"Please provide a name, valid contact details, message and consent."});
+      const challenge=await verify(req.body["cf-turnstile-response"]);
+      if(challenge.unavailable)return res.status(503).json({ok:false,code:"challenge_unavailable",error:"Spam protection is unavailable. Please call or WhatsApp us."});
+      if(!challenge.success)return res.status(400).json({ok:false,code:"challenge",error:"Please retry the security check."});
       const delivery=await send(buildQuoteEmail(result.quote));
       if(delivery?.unconfigured)return res.status(503).json({ok:false,error:"Contact service unavailable."});
       if(delivery?.error||!delivery?.data?.id)return res.status(502).json({ok:false,error:"Email failed to send."});

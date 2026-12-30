@@ -21,11 +21,42 @@ if (servicePreset) {
 }
 let isSpanish = false;
 let errorCode = "";
+let turnstileWidget;
+let turnstileReady = false;
+const challengeContainer = document.getElementById("quoteTurnstile");
+async function setupTurnstile() {
+  try {
+    const response = await fetch("/api/turnstile-config");
+    if (!response.ok) throw new Error("Unconfigured");
+    const {sitekey} = await response.json();
+    if (!sitekey) throw new Error("Unconfigured");
+    await new Promise((resolve,reject) => {
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      const timer=setTimeout(()=>reject(new Error("Timed out")),10000);
+      script.onload=()=>{clearTimeout(timer);resolve();};
+      script.onerror=()=>{clearTimeout(timer);reject(new Error("Unavailable"));};
+      document.head.append(script);
+    });
+    window.turnstile.ready(() => {
+      turnstileWidget=window.turnstile.render(challengeContainer,{
+        sitekey, action:"quote", size:"flexible", appearance:"interaction-only",
+        callback:()=>{turnstileReady=true;if(errorCode==="challenge")formError.hidden=true;},
+        "expired-callback":()=>{turnstileReady=false;},
+        "error-callback":()=>{turnstileReady=false;}
+      });
+    });
+  } catch { challengeContainer.dataset.unavailable="true"; }
+}
+setupTurnstile();
 function showError(code = "send") {
   errorCode = code;
   formError.textContent = code === "contact"
     ? (isSpanish ? "Indica un teléfono o correo electrónico." : "Please provide a phone number or email address.")
     : code === "phone" ? (isSpanish ? "Indica un teléfono válido." : "Please enter a valid phone number.")
+    : code === "challenge" ? (isSpanish ? "Completa la comprobación de seguridad e inténtalo de nuevo." : "Please complete the security check and try again.")
+    : code === "challenge_unavailable" ? (isSpanish ? "La comprobación de seguridad no está disponible. Contacta por teléfono o WhatsApp." : "The security check is unavailable. Please call or WhatsApp us.")
     : (isSpanish ? "No se pudo enviar la solicitud. Inténtalo de nuevo o contacta por teléfono o WhatsApp." : "We couldn’t send your request. Try again or contact us by phone or WhatsApp.");
   formError.hidden = false;
 }
@@ -60,18 +91,26 @@ quoteForm.addEventListener("submit", async event => {
     quoteForm.elements.phone.focus();
     return;
   }
+  if (!turnstileReady || !payload["cf-turnstile-response"]) {
+    showError(challengeContainer.dataset.unavailable ? "challenge_unavailable" : "challenge");
+    return;
+  }
   formError.hidden = true;
   submitButton.disabled = true;
   submitButton.textContent = isSpanish ? "Enviando…" : "Sending…";
   try {
     const response = await fetch(quoteForm.action, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)});
     const result = await response.json();
-    if (!response.ok || !result.ok) { showError(); return; }
+    if (!response.ok || !result.ok) { showError(result.code || "send"); return; }
     quoteForm.hidden = true;
     formSuccess.hidden = false;
     formSuccess.focus();
   } catch { showError(); }
   finally {
+    if (!quoteForm.hidden && turnstileWidget !== undefined) {
+      turnstileReady=false;
+      window.turnstile.reset(turnstileWidget);
+    }
     submitButton.disabled = false;
     submitButton.textContent = isSpanish ? submitButton.dataset.es : "Send quote request";
   }

@@ -230,3 +230,6 @@ html { scroll-padding-top: 85px; }
   .home .updates-section .updates-grid:focus-visible {outline:2px solid var(--red);outline-offset:3px;}
   .updates-swipe-hint {display:block;margin:0 0 .55rem;font-size:.8rem;color:var(--muted);}
 }
+
+#quoteTurnstile { min-width:0; max-width:100%; }
+#quoteTurnstile:empty { display:none; }
